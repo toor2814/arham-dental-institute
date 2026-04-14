@@ -3,1157 +3,515 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dr. Arham — Premium Dental Care</title>
+<title>Arham Dental Institute — Precision Dentistry</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&family=Fraunces:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --navy: #040D1A;
+  --navy2: #071428;
+  --navy3: #0A1E3D;
+  --blue: #1A6BFF;
+  --blue-bright: #4D8EFF;
+  --blue-dim: #0F3A8C;
+  --white: #FFFFFF;
+  --off-white: #EEF2F8;
+  --grey: #7A8BA8;
+  --grey-light: #B8C8DC;
+  --border: rgba(26,107,255,0.15);
+  --border2: rgba(255,255,255,0.07);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Syne', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; cursor: none; }
 
-  :root {
-    --cream: #F7F3EE;
-    --deep: #1A1410;
-    --warm: #2E2219;
-    --accent: #B8965A;
-    --accent-light: #D4B483;
-    --muted: #8A7A6A;
-    --white: #FDFAF7;
-    --soft: #EDE8E0;
-  }
+/* CURSOR */
+#cur { position:fixed; width:6px; height:6px; background:var(--blue); border-radius:50%; pointer-events:none; z-index:9999; }
+#cur2 { position:fixed; width:28px; height:28px; border:1px solid var(--blue-bright); border-radius:50%; pointer-events:none; z-index:9998; transition:all 0.14s ease; opacity:0.5; }
 
-  html { scroll-behavior: smooth; }
+/* NAV */
+nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:24px 64px; transition:all 0.4s ease; }
+nav.scrolled { background:rgba(4,13,26,0.92); backdrop-filter:blur(20px); padding:16px 64px; box-shadow:0 1px 0 var(--border2); }
+.nav-logo { display:flex; align-items:baseline; gap:2px; text-decoration:none; }
+.logo-pre { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--blue); letter-spacing:0.2em; text-transform:uppercase; margin-right:6px; }
+.logo-main { font-family:'Syne',sans-serif; font-size:19px; font-weight:700; color:var(--white); letter-spacing:0.05em; }
+.logo-main span { color:var(--blue); }
+.nav-center { display:flex; gap:40px; list-style:none; position:absolute; left:50%; transform:translateX(-50%); }
+.nav-center a { text-decoration:none; font-size:12px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--grey-light); transition:color 0.3s; }
+.nav-center a:hover { color:var(--white); }
+.nav-right { display:flex; align-items:center; gap:20px; }
+.nav-phone { font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--grey); letter-spacing:0.08em; }
+.nav-btn { background:var(--blue); color:var(--white); padding:10px 24px; text-decoration:none; font-size:11px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%); transition:background 0.3s; }
+.nav-btn:hover { background:var(--blue-bright); }
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--cream);
-    color: var(--deep);
-    overflow-x: hidden;
-    cursor: none;
-  }
+/* HERO */
+.hero { min-height:100vh; position:relative; display:flex; align-items:center; overflow:hidden; padding:0 64px; }
+.hero-grid-bg { position:absolute; inset:0; background-image:linear-gradient(rgba(26,107,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,107,255,0.04) 1px,transparent 1px); background-size:80px 80px; mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent); }
+.hero-orb { position:absolute; right:-10%; top:50%; transform:translateY(-50%); width:700px; height:700px; border-radius:50%; background:radial-gradient(circle,rgba(26,107,255,0.18) 0%,rgba(26,107,255,0.04) 50%,transparent 70%); pointer-events:none; }
+.hero-orb2 { position:absolute; right:5%; top:50%; transform:translateY(-50%); width:420px; height:420px; border-radius:50%; border:1px solid rgba(26,107,255,0.12); }
+.hero-orb3 { position:absolute; right:12%; top:50%; transform:translateY(-50%); width:240px; height:240px; border-radius:50%; border:1px solid rgba(26,107,255,0.2); }
+.scan-line { position:absolute; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(26,107,255,0.5),transparent); animation:scan 6s ease-in-out infinite; pointer-events:none; }
+@keyframes scan { 0%{top:0%;opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{top:100%;opacity:0} }
 
-  /* Custom Cursor */
-  .cursor {
-    position: fixed;
-    width: 8px; height: 8px;
-    background: var(--accent);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transition: transform 0.1s ease;
-  }
-  .cursor-ring {
-    position: fixed;
-    width: 32px; height: 32px;
-    border: 1px solid var(--accent);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9998;
-    transition: all 0.15s ease;
-    opacity: 0.6;
-  }
+.hero-content { position:relative; z-index:2; max-width:640px; padding-top:80px; }
+.hero-eyebrow { display:flex; align-items:center; gap:12px; margin-bottom:36px; opacity:0; animation:fadeIn 0.7s 0.3s forwards; }
+.eyebrow-line { width:40px; height:1px; background:linear-gradient(90deg,var(--blue),transparent); }
+.eyebrow-text { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--blue-bright); letter-spacing:0.25em; text-transform:uppercase; }
+.eyebrow-badge { margin-left:auto; border:1px solid var(--border); padding:4px 12px; font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--grey); letter-spacing:0.1em; }
 
-  /* ─── NAV ─── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 28px 60px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: transparent;
-    transition: all 0.4s ease;
-  }
-  nav.scrolled {
-    background: rgba(247,243,238,0.95);
-    backdrop-filter: blur(10px);
-    padding: 18px 60px;
-    box-shadow: 0 1px 0 rgba(184,150,90,0.2);
-  }
-  .nav-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    color: var(--deep);
-    text-decoration: none;
-  }
-  .nav-logo span { color: var(--accent); }
-  .nav-links {
-    display: flex;
-    gap: 40px;
-    list-style: none;
-  }
-  .nav-links a {
-    text-decoration: none;
-    color: var(--warm);
-    font-size: 13px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    font-weight: 400;
-    position: relative;
-    transition: color 0.3s;
-  }
-  .nav-links a::after {
-    content: '';
-    position: absolute;
-    bottom: -3px; left: 0;
-    width: 0; height: 1px;
-    background: var(--accent);
-    transition: width 0.3s ease;
-  }
-  .nav-links a:hover::after { width: 100%; }
-  .nav-links a:hover { color: var(--accent); }
-  .nav-cta {
-    background: var(--accent);
-    color: var(--white) !important;
-    padding: 10px 26px;
-    border-radius: 2px;
-    font-weight: 500 !important;
-    transition: background 0.3s ease !important;
-  }
-  .nav-cta:hover { background: var(--warm) !important; color: var(--white) !important; }
-  .nav-cta::after { display: none !important; }
+.hero-title { font-family:'Fraunces',serif; font-size:clamp(56px,7vw,96px); font-weight:300; line-height:0.95; color:var(--white); margin-bottom:32px; opacity:0; animation:fadeUp 0.8s 0.5s forwards; }
+.hero-title .line2 { display:block; color:transparent; -webkit-text-stroke:1px rgba(255,255,255,0.25); font-style:italic; }
+.hero-title .wb { color:var(--blue-bright); -webkit-text-stroke:0; }
 
-  /* ─── HERO ─── */
-  .hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    position: relative;
-    overflow: hidden;
-  }
+.hero-desc { font-size:15px; color:var(--grey); line-height:1.8; max-width:460px; font-weight:400; margin-bottom:48px; opacity:0; animation:fadeUp 0.8s 0.7s forwards; }
+.hero-ctas { display:flex; align-items:center; gap:24px; opacity:0; animation:fadeUp 0.8s 0.9s forwards; }
+.btn-hero { display:inline-flex; align-items:center; gap:12px; background:var(--blue); color:var(--white); text-decoration:none; padding:16px 36px; font-size:12px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%); transition:all 0.3s; position:relative; overflow:hidden; }
+.btn-hero::before { content:''; position:absolute; inset:0; background:var(--blue-bright); transform:translateX(-100%); transition:transform 0.3s ease; }
+.btn-hero:hover::before { transform:translateX(0); }
+.btn-hero span,.btn-hero svg { position:relative; z-index:1; }
+.btn-hero svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; }
+.btn-ghost { display:inline-flex; align-items:center; gap:10px; color:var(--grey-light); text-decoration:none; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; border-bottom:1px solid rgba(255,255,255,0.15); padding-bottom:2px; transition:all 0.3s; }
+.btn-ghost:hover { color:var(--white); border-color:var(--blue); }
 
-  .hero-left {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 140px 60px 80px 60px;
-    position: relative;
-    z-index: 2;
-  }
+.hero-data { position:absolute; right:64px; bottom:80px; display:flex; flex-direction:column; gap:2px; opacity:0; animation:fadeIn 0.8s 1.2s forwards; }
+.data-card { background:rgba(255,255,255,0.03); border:1px solid var(--border2); border-left:2px solid var(--blue); padding:14px 20px; display:flex; align-items:center; gap:20px; transition:background 0.3s; }
+.data-card:hover { background:rgba(26,107,255,0.06); }
+.data-num { font-family:'IBM Plex Mono',monospace; font-size:26px; font-weight:400; color:var(--white); line-height:1; min-width:70px; }
+.data-num sup { font-size:14px; color:var(--blue-bright); }
+.data-label { font-size:11px; color:var(--grey); letter-spacing:0.1em; text-transform:uppercase; line-height:1.4; }
 
-  .hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    font-weight: 500;
-    margin-bottom: 32px;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.2s forwards;
-  }
-  .hero-tag::before {
-    content: '';
-    width: 30px; height: 1px;
-    background: var(--accent);
-  }
+.hero-visual { position:absolute; right:64px; top:50%; transform:translateY(-50%); width:420px; height:520px; overflow:hidden; clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,40px 100%,0 calc(100% - 40px)); }
+.hero-visual img { width:100%; height:100%; object-fit:cover; filter:brightness(0.55) saturate(0.3) contrast(1.1); }
+.hero-visual-overlay { position:absolute; inset:0; background:linear-gradient(135deg,rgba(4,13,26,0.7) 0%,rgba(26,107,255,0.1) 100%); }
+.hero-visual-border { position:absolute; inset:0; border:1px solid rgba(26,107,255,0.3); clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,40px 100%,0 calc(100% - 40px)); pointer-events:none; }
+.reticle { position:absolute; top:28px; right:28px; width:36px; height:36px; }
+.reticle::before,.reticle::after { content:''; position:absolute; background:var(--blue-bright); opacity:0.6; }
+.reticle::before { width:1px; height:100%; left:50%; top:0; }
+.reticle::after { width:100%; height:1px; top:50%; left:0; }
 
-  .hero-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(54px, 6vw, 82px);
-    font-weight: 300;
-    line-height: 1.05;
-    color: var(--deep);
-    margin-bottom: 28px;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.4s forwards;
-  }
-  .hero-title em {
-    font-style: italic;
-    color: var(--accent);
-  }
+/* TICKER */
+.ticker { border-top:1px solid var(--border2); border-bottom:1px solid var(--border2); background:rgba(255,255,255,0.02); overflow:hidden; padding:14px 0; }
+.ticker-inner { display:flex; animation:ticker 25s linear infinite; white-space:nowrap; }
+.ticker-item { display:inline-flex; align-items:center; gap:16px; padding:0 48px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--grey); }
+.ticker-sep { width:3px; height:3px; background:var(--blue); clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); }
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
 
-  .hero-sub {
-    font-size: 15px;
-    color: var(--muted);
-    line-height: 1.8;
-    max-width: 380px;
-    margin-bottom: 48px;
-    font-weight: 300;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.6s forwards;
-  }
+/* SECTION BASE */
+.section { padding:110px 64px; }
+.label { display:inline-flex; align-items:center; gap:12px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.25em; text-transform:uppercase; color:var(--blue-bright); margin-bottom:24px; }
+.label::before { content:''; width:28px; height:1px; background:linear-gradient(90deg,var(--blue),transparent); }
+.h2 { font-family:'Fraunces',serif; font-size:clamp(36px,4.5vw,60px); font-weight:300; line-height:1.05; color:var(--white); }
+.h2 em { font-style:italic; color:transparent; -webkit-text-stroke:1px rgba(255,255,255,0.4); }
+.h2 .accent { color:var(--blue-bright); font-style:normal; }
 
-  .hero-actions {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.8s forwards;
-  }
+/* SERVICES */
+.services-section { background:var(--navy2); }
+.services-head { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:64px; }
+.services-count { font-family:'IBM Plex Mono',monospace; font-size:72px; font-weight:300; color:rgba(26,107,255,0.08); line-height:1; }
+.services-list { display:flex; flex-direction:column; border-top:1px solid var(--border2); }
+.svc-row { display:grid; grid-template-columns:80px 1fr 200px 60px; align-items:center; gap:40px; padding:32px 0; border-bottom:1px solid var(--border2); text-decoration:none; color:inherit; transition:all 0.3s ease; position:relative; overflow:hidden; cursor:none; }
+.svc-row::before { content:''; position:absolute; left:0; top:0; bottom:0; width:0; background:rgba(26,107,255,0.05); transition:width 0.4s ease; }
+.svc-row:hover::before { width:100%; }
+.svc-row:hover .svc-name { color:var(--white); }
+.svc-row:hover .svc-arrow { transform:translate(4px,-4px); opacity:1; }
+.svc-row:hover .svc-num { color:var(--blue); }
+.svc-num { font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--blue-dim); letter-spacing:0.1em; position:relative; z-index:1; }
+.svc-name { font-family:'Fraunces',serif; font-size:28px; font-weight:300; color:var(--grey-light); transition:color 0.3s; position:relative; z-index:1; }
+.svc-tag { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--grey); position:relative; z-index:1; }
+.svc-arrow { font-size:18px; color:var(--blue-bright); opacity:0.4; transition:all 0.3s ease; justify-self:end; position:relative; z-index:1; }
 
-  .btn-primary {
-    background: var(--deep);
-    color: var(--white);
-    padding: 16px 40px;
-    font-size: 13px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    display: inline-block;
-  }
-  .btn-primary::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--accent);
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-  }
-  .btn-primary:hover::before { transform: translateX(0); }
-  .btn-primary span { position: relative; z-index: 1; }
+/* STATS BAR */
+.stats-bar { background:var(--blue); padding:40px 64px; display:grid; grid-template-columns:repeat(4,1fr); position:relative; overflow:hidden; }
+.stats-bar::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg,transparent 0px,transparent 79px,rgba(255,255,255,0.05) 79px,rgba(255,255,255,0.05) 80px); }
+.stat-item { text-align:center; position:relative; z-index:1; }
+.stat-item+.stat-item::before { content:''; position:absolute; left:0; top:20%; height:60%; width:1px; background:rgba(255,255,255,0.2); }
+.stat-n { font-family:'IBM Plex Mono',monospace; font-size:48px; font-weight:300; color:var(--white); line-height:1; display:block; }
+.stat-n sup { font-size:22px; opacity:0.7; }
+.stat-l { font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.65); margin-top:8px; display:block; font-weight:500; }
 
-  .btn-link {
-    color: var(--warm);
-    text-decoration: none;
-    font-size: 13px;
-    letter-spacing: 0.05em;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: gap 0.3s ease, color 0.3s ease;
-  }
-  .btn-link:hover { gap: 16px; color: var(--accent); }
+/* ABOUT */
+.about-section { display:grid; grid-template-columns:1fr 1fr; min-height:680px; }
+.about-visual { position:relative; overflow:hidden; background:var(--navy3); }
+.about-visual img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) brightness(0.45) contrast(1.2); }
+.about-visual-overlay { position:absolute; inset:0; background:linear-gradient(to right,transparent 60%,var(--navy) 100%),linear-gradient(to top,rgba(26,107,255,0.15) 0%,transparent 50%); }
+.cred-stack { position:absolute; bottom:48px; left:40px; display:flex; flex-direction:column; gap:8px; }
+.cred-chip { display:inline-flex; align-items:center; gap:10px; background:rgba(4,13,26,0.85); border:1px solid var(--border); padding:8px 16px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--blue-bright); backdrop-filter:blur(8px); }
+.cred-chip::before { content:''; width:6px; height:6px; background:var(--blue); border-radius:50%; }
+.about-content { padding:80px 64px; background:var(--navy); display:flex; flex-direction:column; justify-content:center; }
+.about-body { font-size:15px; color:var(--grey); line-height:1.9; font-weight:400; margin-bottom:40px; border-left:2px solid var(--blue-dim); padding-left:20px; }
+.spec-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border2); margin-bottom:40px; }
+.spec-item { background:var(--navy); padding:20px; transition:background 0.3s; }
+.spec-item:hover { background:rgba(26,107,255,0.05); }
+.spec-title { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--blue-bright); margin-bottom:6px; }
+.spec-val { font-size:13px; color:var(--grey-light); font-weight:400; line-height:1.5; }
 
-  .hero-stats {
-    display: flex;
-    gap: 48px;
-    margin-top: 72px;
-    padding-top: 40px;
-    border-top: 1px solid rgba(184,150,90,0.2);
-    opacity: 0;
-    animation: fadeUp 0.8s 1s forwards;
-  }
-  .stat-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 38px;
-    font-weight: 300;
-    color: var(--deep);
-    line-height: 1;
-  }
-  .stat-num span { color: var(--accent); font-size: 22px; }
-  .stat-label {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    margin-top: 6px;
-  }
+/* PROCESS */
+.process-section { background:var(--navy2); }
+.process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border2); margin-top:64px; }
+.proc-card { background:var(--navy2); padding:44px 32px; position:relative; overflow:hidden; transition:background 0.3s; }
+.proc-card:hover { background:rgba(26,107,255,0.06); }
+.proc-card::after { content:''; position:absolute; top:0; right:0; width:0; height:0; border-left:20px solid transparent; border-top:20px solid var(--blue-dim); opacity:0; transition:opacity 0.3s; }
+.proc-card:hover::after { opacity:1; }
+.proc-index { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.2em; color:var(--blue); text-transform:uppercase; margin-bottom:28px; display:flex; align-items:center; gap:10px; }
+.proc-index::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,var(--blue-dim),transparent); }
+.proc-title { font-family:'Fraunces',serif; font-size:22px; font-weight:300; color:var(--white); margin-bottom:14px; line-height:1.3; }
+.proc-desc { font-size:13px; color:var(--grey); line-height:1.8; font-weight:400; }
 
-  /* Hero Right */
-  .hero-right {
-    position: relative;
-    overflow: hidden;
-  }
+/* TESTIMONIALS */
+.testimonials-section { background:var(--navy); }
+.testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--border2); margin-top:64px; }
+.testi-card { background:var(--navy); padding:40px; position:relative; transition:background 0.3s; }
+.testi-card:hover { background:rgba(26,107,255,0.04); }
+.testi-card::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:transparent; transition:background 0.3s; }
+.testi-card:hover::before { background:linear-gradient(90deg,var(--blue),transparent); }
+.testi-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:24px; }
+.testi-stars { display:flex; gap:3px; }
+.star { width:10px; height:10px; background:var(--blue); clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
+.testi-mark { font-family:'Fraunces',serif; font-size:48px; color:rgba(26,107,255,0.2); line-height:0.8; }
+.testi-text { font-size:14px; color:var(--grey-light); line-height:1.8; font-weight:400; margin-bottom:28px; font-style:italic; }
+.testi-author { display:flex; align-items:center; gap:14px; }
+.author-ico { width:38px; height:38px; background:rgba(26,107,255,0.15); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-size:16px; font-weight:300; color:var(--blue-bright); flex-shrink:0; clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%); }
+.author-n { font-size:13px; font-weight:600; color:var(--white); }
+.author-r { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--grey); letter-spacing:0.1em; text-transform:uppercase; margin-top:2px; }
 
-  .hero-img-wrap {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-  }
+/* BOOKING */
+.booking-section { background:var(--navy3); padding:110px 64px; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; position:relative; overflow:hidden; }
+.booking-section::before { content:''; position:absolute; right:-200px; bottom:-200px; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle,rgba(26,107,255,0.1),transparent 70%); pointer-events:none; }
+.booking-left .h2 { margin-bottom:20px; }
+.booking-left p { font-size:14px; color:var(--grey); line-height:1.8; margin-bottom:40px; }
+.avail-row { display:flex; align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid var(--border2); font-size:13px; color:var(--grey-light); }
+.avail-dot { width:7px; height:7px; background:#22D28F; border-radius:50%; flex-shrink:0; }
+.avail-dot.off { background:var(--grey); }
+.avail-day { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--grey); min-width:100px; }
+.book-form { display:flex; flex-direction:column; gap:20px; position:relative; z-index:1; }
+.frow { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.fg { display:flex; flex-direction:column; gap:8px; }
+.fg label { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--grey); }
+.fg input,.fg select { background:rgba(255,255,255,0.04); border:1px solid var(--border2); border-bottom-color:rgba(26,107,255,0.3); padding:14px 16px; color:var(--white); font-family:'Syne',sans-serif; font-size:14px; font-weight:400; outline:none; transition:border-color 0.3s,background 0.3s; -webkit-appearance:none; }
+.fg input::placeholder { color:rgba(255,255,255,0.2); }
+.fg input:focus,.fg select:focus { border-color:var(--blue); background:rgba(26,107,255,0.05); }
+.fg select option { background:var(--navy2); }
+.btn-submit { background:var(--blue); color:var(--white); border:none; padding:18px 40px; font-family:'Syne',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; cursor:none; transition:background 0.3s; align-self:flex-start; clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%); display:flex; align-items:center; gap:12px; }
+.btn-submit:hover { background:var(--blue-bright); }
+.btn-submit svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; }
 
-  .hero-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    transition: transform 0.8s ease;
-    filter: brightness(0.92) saturate(0.9);
-  }
+/* FOOTER */
+footer { background:#020810; padding:72px 64px 0; border-top:1px solid var(--border2); }
+.footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:64px; padding-bottom:56px; border-bottom:1px solid var(--border2); }
+.ft-brand .lp { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--blue); letter-spacing:0.2em; text-transform:uppercase; display:block; margin-bottom:4px; }
+.ft-brand .lm { font-family:'Syne',sans-serif; font-size:22px; font-weight:700; color:var(--white); display:block; margin-bottom:16px; }
+.ft-brand .lm span { color:var(--blue); }
+.ft-desc { font-size:13px; color:var(--grey); line-height:1.8; max-width:250px; }
+.ft-col-title { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--blue-bright); margin-bottom:24px; }
+.ft-links { list-style:none; display:flex; flex-direction:column; gap:12px; }
+.ft-links a { text-decoration:none; font-size:13px; color:var(--grey); transition:color 0.3s; display:flex; align-items:center; gap:8px; }
+.ft-links a:hover { color:var(--white); }
+.ft-links a::before { content:''; width:14px; height:1px; background:var(--blue-dim); transition:width 0.3s,background 0.3s; }
+.ft-links a:hover::before { width:20px; background:var(--blue); }
+.footer-bottom { padding:20px 0; display:flex; justify-content:space-between; align-items:center; }
+.fc { font-family:'IBM Plex Mono',monospace; font-size:11px; color:rgba(255,255,255,0.15); letter-spacing:0.08em; }
+.fc span { color:var(--blue); }
 
-  .hero-img-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to right, var(--cream) 0%, transparent 30%),
-                linear-gradient(to top, rgba(26,20,16,0.3) 0%, transparent 50%);
-  }
+/* ANIMS */
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+.reveal { opacity:0; transform:translateY(28px); transition:opacity 0.7s ease,transform 0.7s ease; }
+.reveal.vis { opacity:1; transform:translateY(0); }
 
-  .hero-badge {
-    position: absolute;
-    bottom: 48px;
-    right: 40px;
-    background: var(--white);
-    padding: 20px 24px;
-    box-shadow: 0 20px 60px rgba(26,20,16,0.12);
-    opacity: 0;
-    animation: fadeUp 0.8s 1.2s forwards;
-  }
-  .badge-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 13px;
-    font-style: italic;
-    color: var(--muted);
-    margin-bottom: 4px;
-  }
-  .badge-rating {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .stars { color: var(--accent); font-size: 14px; letter-spacing: 2px; }
-  .badge-count { font-size: 12px; color: var(--muted); }
-
-  /* Floating decorative line */
-  .hero-line {
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 1px;
-    background: linear-gradient(to bottom, transparent, var(--accent), transparent);
-    opacity: 0.4;
-  }
-
-  /* ─── MARQUEE ─── */
-  .marquee-section {
-    background: var(--deep);
-    padding: 18px 0;
-    overflow: hidden;
-  }
-  .marquee-track {
-    display: flex;
-    gap: 0;
-    animation: marquee 20s linear infinite;
-    white-space: nowrap;
-  }
-  .marquee-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 20px;
-    padding: 0 40px;
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: rgba(184,150,90,0.7);
-    font-weight: 400;
-  }
-  .marquee-dot { width: 4px; height: 4px; background: var(--accent); border-radius: 50%; opacity: 0.5; }
-
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  /* ─── SERVICES ─── */
-  .section { padding: 120px 60px; }
-  .section-header { margin-bottom: 72px; }
-  .section-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 20px;
-  }
-  .section-tag::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
-  .section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(38px, 4vw, 56px);
-    font-weight: 300;
-    line-height: 1.1;
-    color: var(--deep);
-  }
-  .section-title em { font-style: italic; color: var(--accent); }
-
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    background: rgba(184,150,90,0.15);
-  }
-
-  .service-card {
-    background: var(--cream);
-    padding: 48px 40px;
-    position: relative;
-    overflow: hidden;
-    transition: background 0.4s ease;
-    cursor: none;
-  }
-  .service-card::before {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 3px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s ease;
-  }
-  .service-card:hover { background: var(--white); }
-  .service-card:hover::before { transform: scaleX(1); }
-
-  .service-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 60px;
-    font-weight: 300;
-    color: rgba(184,150,90,0.12);
-    line-height: 1;
-    margin-bottom: 28px;
-    transition: color 0.4s;
-  }
-  .service-card:hover .service-num { color: rgba(184,150,90,0.25); }
-
-  .service-icon {
-    width: 44px; height: 44px;
-    border: 1px solid rgba(184,150,90,0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 24px;
-    transition: border-color 0.4s, background 0.4s;
-  }
-  .service-card:hover .service-icon {
-    border-color: var(--accent);
-    background: rgba(184,150,90,0.08);
-  }
-  .service-icon svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
-
-  .service-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 24px;
-    font-weight: 400;
-    color: var(--deep);
-    margin-bottom: 14px;
-  }
-  .service-desc {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.8;
-    font-weight: 300;
-  }
-
-  /* ─── ABOUT SPLIT ─── */
-  .about-section {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    background: var(--soft);
-  }
-  .about-img {
-    position: relative;
-    min-height: 600px;
-    overflow: hidden;
-  }
-  .about-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: brightness(0.9) saturate(0.85);
-    transition: transform 0.6s ease;
-  }
-  .about-img:hover img { transform: scale(1.04); }
-  .about-img-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(26,20,16,0.4) 0%, transparent 60%);
-  }
-  .about-cert {
-    position: absolute;
-    top: 40px; right: -1px;
-    background: var(--accent);
-    color: var(--white);
-    padding: 14px 20px;
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    font-weight: 500;
-  }
-  .about-content {
-    padding: 80px 60px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .about-content .section-title { margin-bottom: 28px; }
-  .about-body {
-    font-size: 15px;
-    color: var(--muted);
-    line-height: 1.9;
-    font-weight: 300;
-    margin-bottom: 40px;
-  }
-  .about-features {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: 40px;
-  }
-  .about-features li {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 14px;
-    color: var(--warm);
-  }
-  .about-features li::before {
-    content: '';
-    width: 20px; height: 1px;
-    background: var(--accent);
-    flex-shrink: 0;
-  }
-
-  /* ─── PROCESS ─── */
-  .process-section { background: var(--deep); padding: 100px 60px; }
-  .process-section .section-tag { color: var(--accent-light); }
-  .process-section .section-tag::before { background: var(--accent-light); }
-  .process-section .section-title { color: var(--white); }
-
-  .process-steps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: rgba(255,255,255,0.06);
-    margin-top: 64px;
-  }
-  .process-step {
-    background: var(--deep);
-    padding: 48px 36px;
-    position: relative;
-    transition: background 0.3s;
-  }
-  .process-step:hover { background: rgba(184,150,90,0.08); }
-  .step-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 72px;
-    font-weight: 300;
-    color: rgba(255,255,255,0.05);
-    line-height: 1;
-    margin-bottom: 32px;
-  }
-  .step-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-    font-weight: 400;
-    color: var(--white);
-    margin-bottom: 14px;
-  }
-  .step-desc {
-    font-size: 13px;
-    color: rgba(255,255,255,0.4);
-    line-height: 1.8;
-    font-weight: 300;
-  }
-  .step-line {
-    position: absolute;
-    top: 0; right: 0;
-    width: 1px; height: 40%;
-    background: var(--accent);
-    opacity: 0.3;
-  }
-
-  /* ─── TESTIMONIALS ─── */
-  .testimonials-section { background: var(--white); padding: 100px 60px; }
-  .testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-top: 64px;
-  }
-  .testimonial-card {
-    background: var(--cream);
-    padding: 40px;
-    position: relative;
-    border-bottom: 2px solid transparent;
-    transition: border-color 0.3s, transform 0.3s;
-  }
-  .testimonial-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-4px);
-  }
-  .testimonial-quote {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 56px;
-    color: var(--accent);
-    line-height: 0.8;
-    margin-bottom: 20px;
-    opacity: 0.4;
-  }
-  .testimonial-text {
-    font-size: 14px;
-    color: var(--warm);
-    line-height: 1.8;
-    font-weight: 300;
-    font-style: italic;
-    margin-bottom: 28px;
-  }
-  .testimonial-author {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .author-avatar {
-    width: 44px; height: 44px;
-    border-radius: 50%;
-    background: var(--soft);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 18px;
-    color: var(--accent);
-    font-weight: 600;
-  }
-  .author-name {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--deep);
-  }
-  .author-role {
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-top: 2px;
-  }
-
-  /* ─── BOOKING CTA ─── */
-  .booking-section {
-    background: linear-gradient(135deg, var(--warm) 0%, var(--deep) 100%);
-    padding: 100px 60px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .booking-section::before {
-    content: '';
-    position: absolute;
-    right: -100px; top: -100px;
-    width: 400px; height: 400px;
-    border: 1px solid rgba(184,150,90,0.15);
-    border-radius: 50%;
-  }
-  .booking-section::after {
-    content: '';
-    position: absolute;
-    right: -50px; top: -50px;
-    width: 250px; height: 250px;
-    border: 1px solid rgba(184,150,90,0.1);
-    border-radius: 50%;
-  }
-  .booking-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(38px, 4vw, 56px);
-    font-weight: 300;
-    color: var(--white);
-    line-height: 1.1;
-    margin-bottom: 20px;
-  }
-  .booking-title em { color: var(--accent-light); font-style: italic; }
-  .booking-sub {
-    font-size: 15px;
-    color: rgba(255,255,255,0.5);
-    line-height: 1.8;
-    font-weight: 300;
-  }
-  .booking-form {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    position: relative;
-    z-index: 1;
-  }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .form-group { display: flex; flex-direction: column; gap: 8px; }
-  .form-group label {
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.4);
-    font-weight: 400;
-  }
-  .form-group input,
-  .form-group select {
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.1);
-    padding: 14px 18px;
-    color: var(--white);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.3s;
-    -webkit-appearance: none;
-  }
-  .form-group input::placeholder { color: rgba(255,255,255,0.25); }
-  .form-group input:focus,
-  .form-group select:focus { border-color: var(--accent); }
-  .form-group select option { background: var(--deep); }
-  .btn-book {
-    background: var(--accent);
-    color: var(--white);
-    border: none;
-    padding: 18px 40px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-weight: 500;
-    cursor: none;
-    transition: background 0.3s;
-    margin-top: 8px;
-    align-self: flex-start;
-  }
-  .btn-book:hover { background: var(--accent-light); }
-
-  /* ─── FOOTER ─── */
-  footer {
-    background: var(--deep);
-    padding: 60px;
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 60px;
-    border-top: 1px solid rgba(184,150,90,0.15);
-  }
-  .footer-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 26px;
-    font-weight: 600;
-    color: var(--white);
-    margin-bottom: 16px;
-  }
-  .footer-logo span { color: var(--accent); }
-  .footer-desc {
-    font-size: 13px;
-    color: rgba(255,255,255,0.35);
-    line-height: 1.8;
-    font-weight: 300;
-    max-width: 260px;
-  }
-  .footer-col-title {
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 24px;
-    font-weight: 500;
-  }
-  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-  .footer-links a {
-    text-decoration: none;
-    color: rgba(255,255,255,0.35);
-    font-size: 13px;
-    transition: color 0.3s;
-  }
-  .footer-links a:hover { color: var(--accent-light); }
-  .footer-bottom {
-    background: var(--deep);
-    padding: 20px 60px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid rgba(255,255,255,0.05);
-  }
-  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.2); }
-
-  /* ─── ANIMATIONS ─── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ─── MOBILE ─── */
-  @media (max-width: 900px) {
-    nav { padding: 20px 24px; }
-    nav.scrolled { padding: 16px 24px; }
-    .nav-links { display: none; }
-    .hero { grid-template-columns: 1fr; }
-    .hero-left { padding: 120px 24px 60px; }
-    .hero-right { height: 50vh; }
-    .hero-stats { gap: 28px; }
-    .section { padding: 72px 24px; }
-    .services-grid { grid-template-columns: 1fr; }
-    .about-section { grid-template-columns: 1fr; }
-    .about-img { min-height: 360px; }
-    .about-content { padding: 48px 24px; }
-    .process-steps { grid-template-columns: 1fr 1fr; }
-    .testimonials-grid { grid-template-columns: 1fr; }
-    .booking-section { grid-template-columns: 1fr; padding: 72px 24px; gap: 40px; }
-    .form-row { grid-template-columns: 1fr; }
-    footer { grid-template-columns: 1fr 1fr; padding: 48px 24px; }
-    .footer-bottom { padding: 16px 24px; flex-direction: column; gap: 8px; }
-  }
+/* MOBILE */
+@media(max-width:960px){
+  nav{padding:18px 24px;} nav.scrolled{padding:14px 24px;}
+  .nav-center,.nav-phone{display:none;}
+  .hero{padding:0 24px;} .hero-content{padding-top:100px;max-width:100%;}
+  .hero-visual{display:none;}
+  .hero-data{position:static;margin-top:48px;flex-direction:row;flex-wrap:wrap;gap:8px;}
+  .section{padding:72px 24px;}
+  .services-head{flex-direction:column;align-items:flex-start;gap:16px;}
+  .svc-row{grid-template-columns:40px 1fr 50px;gap:16px;} .svc-tag{display:none;}
+  .stats-bar{grid-template-columns:1fr 1fr;padding:32px 24px;gap:24px;}
+  .about-section{grid-template-columns:1fr;} .about-visual{min-height:320px;} .about-content{padding:48px 24px;}
+  .process-grid{grid-template-columns:1fr 1fr;}
+  .testi-grid{grid-template-columns:1fr;}
+  .booking-section{grid-template-columns:1fr;padding:72px 24px;gap:48px;}
+  .frow{grid-template-columns:1fr;}
+  footer{padding:48px 24px 0;} .footer-top{grid-template-columns:1fr 1fr;gap:40px;}
+  .footer-bottom{flex-direction:column;gap:8px;padding:16px 0;}
+}
 </style>
 </head>
 <body>
-
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<div id="cur"></div>
+<div id="cur2"></div>
 
 <!-- NAV -->
-<nav id="mainNav">
-  <a href="#" class="nav-logo">Dr.<span>Arham</span></a>
-  <ul class="nav-links">
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <span class="logo-pre">Dr.</span>
+    <span class="logo-main">Arham<span>.</span></span>
+  </a>
+  <ul class="nav-center">
     <li><a href="#services">Services</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#process">Process</a></li>
-    <li><a href="#testimonials">Reviews</a></li>
-    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+    <li><a href="#reviews">Reviews</a></li>
   </ul>
+  <div class="nav-right">
+    <span class="nav-phone">+92 42 3500 0000</span>
+    <a href="#booking" class="nav-btn">Book Now</a>
+  </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-left">
-    <div class="hero-tag">Premium Dental Care · Lahore</div>
-    <h1 class="hero-title">
-      Your Smile,<br>
-      <em>Perfected.</em>
-    </h1>
-    <p class="hero-sub">
-      Exceptional dental care delivered with precision and warmth. From routine check-ups to full smile transformations — your confidence starts here.
-    </p>
-    <div class="hero-actions">
-      <a href="#booking" class="btn-primary"><span>Book Appointment</span></a>
-      <a href="#services" class="btn-link">Explore Services →</a>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-orb3"></div>
+  <div class="scan-line"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Precision Dentistry · Lahore</span>
+      <span class="eyebrow-badge">Est. 2012</span>
     </div>
-    <div class="hero-stats">
-      <div>
-        <div class="stat-num">12<span>+</span></div>
-        <div class="stat-label">Years Experience</div>
-      </div>
-      <div>
-        <div class="stat-num">4.8<span>★</span></div>
-        <div class="stat-label">Patient Rating</div>
-      </div>
-      <div>
-        <div class="stat-num">3k<span>+</span></div>
-        <div class="stat-label">Happy Patients</div>
-      </div>
+    <h1 class="hero-title">
+      Where Science<br>
+      <span class="line2">Meets <span class="wb">Smile.</span></span>
+    </h1>
+    <p class="hero-desc">Advanced dental care engineered around your comfort and precision. From diagnostics to complete smile design — we raise the standard.</p>
+    <div class="hero-ctas">
+      <a href="#booking" class="btn-hero"><span>Book Consultation</span><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="#services" class="btn-ghost">View Services</a>
     </div>
   </div>
-  <div class="hero-right">
-    <div class="hero-img-wrap">
-      <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&q=80" alt="Modern dental clinic">
-      <div class="hero-img-overlay"></div>
-    </div>
-    <div class="hero-badge">
-      <div class="badge-text">Patient Satisfaction</div>
-      <div class="badge-rating">
-        <div class="stars">★★★★★</div>
-        <div class="badge-count">4.9 · 800+ reviews</div>
-      </div>
-    </div>
+
+  <div class="hero-visual">
+    <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=900&q=80" alt="Clinic">
+    <div class="hero-visual-overlay"></div>
+    <div class="hero-visual-border"></div>
+    <div class="reticle"></div>
+  </div>
+
+  <div class="hero-data">
+    <div class="data-card"><div class="data-num">12<sup>+</sup></div><div class="data-label">Years of<br>Practice</div></div>
+    <div class="data-card"><div class="data-num">3k<sup>+</sup></div><div class="data-label">Patients<br>Treated</div></div>
+    <div class="data-card"><div class="data-num">4.9<sup>★</sup></div><div class="data-label">Average<br>Rating</div></div>
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee-section">
-  <div class="marquee-track">
-    <div class="marquee-item">Teeth Whitening <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Dental Implants <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Orthodontics <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Root Canal Therapy <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Smile Design <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Veneers <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Pediatric Dentistry <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Teeth Whitening <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Dental Implants <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Orthodontics <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Root Canal Therapy <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Smile Design <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Veneers <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Pediatric Dentistry <div class="marquee-dot"></div></div>
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Smile Design<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Dental Implants<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Orthodontics<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Porcelain Veneers<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Root Canal Therapy<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Teeth Whitening<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Digital X-Ray<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Pediatric Dentistry<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Smile Design<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Dental Implants<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Orthodontics<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Porcelain Veneers<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Root Canal Therapy<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Teeth Whitening<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Digital X-Ray<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Pediatric Dentistry<span class="ticker-sep"></span></span>
   </div>
 </div>
 
 <!-- SERVICES -->
-<section class="section" id="services">
-  <div class="section-header reveal">
-    <div class="section-tag">What We Offer</div>
-    <h2 class="section-title">Comprehensive <em>Dental</em><br>Solutions</h2>
+<section class="section services-section" id="services">
+  <div class="services-head reveal">
+    <div><div class="label">Our Expertise</div><h2 class="h2">Clinical <em>Services</em></h2></div>
+    <div class="services-count">06</div>
   </div>
-  <div class="services-grid">
-    <div class="service-card reveal">
-      <div class="service-num">01</div>
-      <div class="service-icon">
-        <svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 5 6 8c0 4.5 6 14 6 14s6-9.5 6-14c0-3-2.5-6-6-6z"/></svg>
-      </div>
-      <div class="service-name">Smile Design</div>
-      <div class="service-desc">Complete aesthetic transformation using digital smile design technology. We craft the perfect smile tailored to your facial features.</div>
-    </div>
-    <div class="service-card reveal">
-      <div class="service-num">02</div>
-      <div class="service-icon">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
-      </div>
-      <div class="service-name">Dental Implants</div>
-      <div class="service-desc">Permanent, natural-looking tooth replacement using the latest implant technology. Restore your smile and confidence for life.</div>
-    </div>
-    <div class="service-card reveal">
-      <div class="service-num">03</div>
-      <div class="service-icon">
-        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
-      </div>
-      <div class="service-name">Orthodontics</div>
-      <div class="service-desc">Invisible aligners and traditional braces for a perfectly aligned smile. Discreet solutions for teens and adults alike.</div>
-    </div>
-    <div class="service-card reveal">
-      <div class="service-num">04</div>
-      <div class="service-icon">
-        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-      </div>
-      <div class="service-name">Teeth Whitening</div>
-      <div class="service-desc">Professional in-office whitening treatments that deliver dramatic, long-lasting results in a single visit. Up to 8 shades brighter.</div>
-    </div>
-    <div class="service-card reveal">
-      <div class="service-num">05</div>
-      <div class="service-icon">
-        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-      </div>
-      <div class="service-name">Porcelain Veneers</div>
-      <div class="service-desc">Ultra-thin ceramic veneers that correct chips, stains, and gaps. The preferred choice of discerning patients seeking perfection.</div>
-    </div>
-    <div class="service-card reveal">
-      <div class="service-num">06</div>
-      <div class="service-icon">
-        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
-      </div>
-      <div class="service-name">Pediatric Dentistry</div>
-      <div class="service-desc">A gentle, friendly approach to children's dental health. We make every young patient feel safe, comfortable, and excited about their smile.</div>
-    </div>
+  <div class="services-list">
+    <a class="svc-row reveal" href="#booking"><span class="svc-num">01</span><span class="svc-name">Smile Design</span><span class="svc-tag">Digital · Full Arch</span><span class="svc-arrow">↗</span></a>
+    <a class="svc-row reveal" href="#booking"><span class="svc-num">02</span><span class="svc-name">Dental Implants</span><span class="svc-tag">Titanium · Zirconia</span><span class="svc-arrow">↗</span></a>
+    <a class="svc-row reveal" href="#booking"><span class="svc-num">03</span><span class="svc-name">Orthodontics</span><span class="svc-tag">Aligners · Braces</span><span class="svc-arrow">↗</span></a>
+    <a class="svc-row reveal" href="#booking"><span class="svc-num">04</span><span class="svc-name">Porcelain Veneers</span><span class="svc-tag">E-Max · Ultra Thin</span><span class="svc-arrow">↗</span></a>
+    <a class="svc-row reveal" href="#booking"><span class="svc-num">05</span><span class="svc-name">Teeth Whitening</span><span class="svc-tag">In-Office · Take-Home</span><span class="svc-arrow">↗</span></a>
+    <a class="svc-row reveal" href="#booking"><span class="svc-num">06</span><span class="svc-name">Root Canal Therapy</span><span class="svc-tag">Rotary · Single-Visit</span><span class="svc-arrow">↗</span></a>
   </div>
 </section>
 
+<!-- STATS -->
+<div class="stats-bar reveal">
+  <div class="stat-item"><span class="stat-n">12<sup>+</sup></span><span class="stat-l">Years Experience</span></div>
+  <div class="stat-item"><span class="stat-n">3k<sup>+</sup></span><span class="stat-l">Patients Treated</span></div>
+  <div class="stat-item"><span class="stat-n">98<sup>%</sup></span><span class="stat-l">Satisfaction Rate</span></div>
+  <div class="stat-item"><span class="stat-n">4.9<sup>★</sup></span><span class="stat-l">Google Reviews</span></div>
+</div>
+
 <!-- ABOUT -->
 <div class="about-section" id="about">
-  <div class="about-img">
-    <img src="https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?w=800&q=80" alt="Dr. Arham">
-    <div class="about-img-overlay"></div>
-    <div class="about-cert">BDS · FCPS · Fellow ICOI</div>
+  <div class="about-visual">
+    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800&q=80" alt="Dr Arham">
+    <div class="about-visual-overlay"></div>
+    <div class="cred-stack">
+      <span class="cred-chip">BDS — University of Health Sciences</span>
+      <span class="cred-chip">FCPS — Operative Dentistry, CPSP</span>
+      <span class="cred-chip">Fellow ICOI — Implantology</span>
+      <span class="cred-chip">Certified Invisalign Provider</span>
+    </div>
   </div>
   <div class="about-content">
-    <div class="section-tag reveal">About the Doctor</div>
-    <h2 class="section-title reveal">Meet <em>Dr. Arham</em><br>Siddiqui</h2>
-    <p class="about-body reveal">
-      With over 12 years of experience in restorative and aesthetic dentistry, Dr. Arham combines technical mastery with a deep understanding of what patients truly need — confidence in their smile and comfort in the chair.
-    </p>
-    <ul class="about-features reveal">
-      <li>FCPS in Operative Dentistry, CPSP Islamabad</li>
-      <li>Fellow of the International Congress of Oral Implantologists</li>
-      <li>Advanced training in Digital Smile Design, Italy</li>
-      <li>Member, Pakistan Dental Association</li>
-      <li>Certified Invisalign Provider</li>
-    </ul>
-    <a href="#booking" class="btn-primary reveal"><span>Schedule a Consultation</span></a>
+    <div class="label reveal">The Specialist</div>
+    <h2 class="h2 reveal">Dr. Arham<br><em>Siddiqui</em></h2>
+    <p class="about-body reveal">Over 12 years of clinical practice in restorative and aesthetic dentistry. Dr. Arham combines evidence-based treatment protocols with an artistic eye — delivering outcomes that are measurably precise and visually exceptional.</p>
+    <div class="spec-grid reveal">
+      <div class="spec-item"><div class="spec-title">Specialisation</div><div class="spec-val">Aesthetic & Restorative Dentistry</div></div>
+      <div class="spec-item"><div class="spec-title">Training</div><div class="spec-val">Digital Smile Design — Italy</div></div>
+      <div class="spec-item"><div class="spec-title">Technology</div><div class="spec-val">3D Imaging · CAD/CAM</div></div>
+      <div class="spec-item"><div class="spec-title">Member</div><div class="spec-val">Pakistan Dental Association</div></div>
+    </div>
+    <a href="#booking" class="btn-hero reveal" style="text-decoration:none;display:inline-flex;"><span>Schedule Consultation</span><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
   </div>
 </div>
 
 <!-- PROCESS -->
-<section class="process-section" id="process">
-  <div class="reveal">
-    <div class="section-tag">How It Works</div>
-    <h2 class="section-title">Your Journey to a <em>Perfect Smile</em></h2>
-  </div>
-  <div class="process-steps">
-    <div class="process-step reveal">
-      <div class="step-num">01</div>
-      <div class="step-title">Book a Consultation</div>
-      <div class="step-desc">Schedule your visit online or by phone. New patients receive a comprehensive examination and digital X-rays.</div>
-      <div class="step-line"></div>
-    </div>
-    <div class="process-step reveal">
-      <div class="step-num">02</div>
-      <div class="step-title">Smile Assessment</div>
-      <div class="step-desc">We use digital imaging to map your oral health and design a personalised treatment plan tailored to your goals.</div>
-      <div class="step-line"></div>
-    </div>
-    <div class="process-step reveal">
-      <div class="step-num">03</div>
-      <div class="step-title">Expert Treatment</div>
-      <div class="step-desc">Experience care delivered with precision, the latest technology, and a gentle touch in our state-of-the-art clinic.</div>
-      <div class="step-line"></div>
-    </div>
-    <div class="process-step reveal">
-      <div class="step-num">04</div>
-      <div class="step-title">Long-Term Care</div>
-      <div class="step-desc">We stay with you after treatment — scheduled follow-ups, maintenance plans, and 24/7 emergency support.</div>
-    </div>
+<section class="section process-section" id="process">
+  <div class="reveal"><div class="label">Patient Journey</div><h2 class="h2">How It <em>Works</em></h2></div>
+  <div class="process-grid">
+    <div class="proc-card reveal"><div class="proc-index">Step 01</div><div class="proc-title">Book a Consultation</div><div class="proc-desc">Schedule online or by phone. First-visit includes comprehensive examination, digital X-rays, and oral health assessment at no charge.</div></div>
+    <div class="proc-card reveal"><div class="proc-index">Step 02</div><div class="proc-title">Digital Assessment</div><div class="proc-desc">3D digital imaging maps your complete oral health. We model your outcome digitally so you see results before treatment begins.</div></div>
+    <div class="proc-card reveal"><div class="proc-index">Step 03</div><div class="proc-title">Precision Treatment</div><div class="proc-desc">Procedures performed using state-of-the-art equipment, rotary endodontics, CAD/CAM milling, and laser-assisted techniques.</div></div>
+    <div class="proc-card reveal"><div class="proc-index">Step 04</div><div class="proc-title">Aftercare Protocol</div><div class="proc-desc">Scheduled follow-up visits, personalised maintenance plan, and direct access to Dr. Arham for post-treatment support and emergencies.</div></div>
   </div>
 </section>
 
 <!-- TESTIMONIALS -->
-<section class="testimonials-section" id="testimonials">
-  <div class="section-header reveal">
-    <div class="section-tag">Patient Reviews</div>
-    <h2 class="section-title">What Our <em>Patients</em> Say</h2>
-  </div>
-  <div class="testimonials-grid">
-    <div class="testimonial-card reveal">
-      <div class="testimonial-quote">"</div>
-      <p class="testimonial-text">I had severe dental anxiety, but Dr. Arham made me feel completely at ease. The veneers he did for me look absolutely natural. I smile in photos now — something I never did before.</p>
-      <div class="testimonial-author">
-        <div class="author-avatar">S</div>
-        <div>
-          <div class="author-name">Sara Malik</div>
-          <div class="author-role">Porcelain Veneers</div>
-        </div>
-      </div>
+<section class="section testimonials-section" id="reviews">
+  <div class="reveal"><div class="label">Patient Reviews</div><h2 class="h2">What They <em>Say</em></h2></div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-top"><div class="testi-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div><div class="testi-mark">"</div></div>
+      <p class="testi-text">The veneers look completely natural. Dr. Arham walked me through every step and the result is beyond what I expected. My confidence has genuinely changed.</p>
+      <div class="testi-author"><div class="author-ico">S</div><div><div class="author-n">Sara Malik</div><div class="author-r">Porcelain Veneers</div></div></div>
     </div>
-    <div class="testimonial-card reveal">
-      <div class="testimonial-quote">"</div>
-      <p class="testimonial-text">The implants are perfect — I genuinely cannot tell the difference from my natural teeth. The entire process was explained clearly at every step. Highly professional team.</p>
-      <div class="testimonial-author">
-        <div class="author-avatar">A</div>
-        <div>
-          <div class="author-name">Ahmed Raza</div>
-          <div class="author-role">Dental Implants</div>
-        </div>
-      </div>
+    <div class="testi-card reveal">
+      <div class="testi-top"><div class="testi-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div><div class="testi-mark">"</div></div>
+      <p class="testi-text">Two implants done and I cannot tell the difference from natural teeth. The process was painless, professional and totally transparent on cost from day one.</p>
+      <div class="testi-author"><div class="author-ico">A</div><div><div class="author-n">Ahmed Raza</div><div class="author-r">Dental Implants</div></div></div>
     </div>
-    <div class="testimonial-card reveal">
-      <div class="testimonial-quote">"</div>
-      <p class="testimonial-text">Took my daughter here for her first dental visit — she came out excited rather than scared. The staff is brilliant with children. We've found our family dentist for life.</p>
-      <div class="testimonial-author">
-        <div class="author-avatar">F</div>
-        <div>
-          <div class="author-name">Fatima Qureshi</div>
-          <div class="author-role">Pediatric Dentistry</div>
-        </div>
-      </div>
+    <div class="testi-card reveal">
+      <div class="testi-top"><div class="testi-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div><div class="testi-mark">"</div></div>
+      <p class="testi-text">Brought my daughter here — she came out excited and unafraid. The team handles children brilliantly. We've been coming back for two years and won't go anywhere else.</p>
+      <div class="testi-author"><div class="author-ico">F</div><div><div class="author-n">Fatima Qureshi</div><div class="author-r">Pediatric Dentistry</div></div></div>
     </div>
   </div>
 </section>
 
-<!-- BOOKING CTA -->
+<!-- BOOKING -->
 <section class="booking-section" id="booking">
-  <div>
-    <div class="section-tag" style="color: var(--accent-light);"><span style="background:var(--accent-light);width:24px;height:1px;display:inline-block;vertical-align:middle;margin-right:10px;"></span>Book an Appointment</div>
-    <h2 class="booking-title">Start Your <em>Smile</em><br>Journey Today</h2>
-    <p class="booking-sub">Your first consultation is complimentary. We'll assess your dental health and discuss your goals with no pressure and no obligation.</p>
+  <div class="booking-left">
+    <div class="label reveal">Appointments</div>
+    <h2 class="h2 reveal">Book Your<br><em>Consultation</em></h2>
+    <p class="reveal">Your first consultation is complimentary. No pressure, no obligation — just a clear picture of your dental health and your options.</p>
+    <div class="reveal">
+      <div class="avail-row"><span class="avail-dot"></span><span class="avail-day">Mon – Thu</span>10:00 AM – 8:00 PM</div>
+      <div class="avail-row"><span class="avail-dot"></span><span class="avail-day">Friday</span>10:00 AM – 6:00 PM</div>
+      <div class="avail-row"><span class="avail-dot"></span><span class="avail-day">Saturday</span>11:00 AM – 5:00 PM</div>
+      <div class="avail-row"><span class="avail-dot off"></span><span class="avail-day">Sunday</span>Closed</div>
+    </div>
   </div>
-  <div class="booking-form">
-    <div class="form-row">
-      <div class="form-group">
-        <label>First Name</label>
-        <input type="text" placeholder="Ahmad">
-      </div>
-      <div class="form-group">
-        <label>Last Name</label>
-        <input type="text" placeholder="Raza">
-      </div>
+  <div class="book-form reveal">
+    <div class="frow">
+      <div class="fg"><label>First Name</label><input type="text" placeholder="Ahmad"></div>
+      <div class="fg"><label>Last Name</label><input type="text" placeholder="Raza"></div>
     </div>
-    <div class="form-group">
-      <label>Phone Number</label>
-      <input type="tel" placeholder="+92 300 0000000">
-    </div>
-    <div class="form-group">
+    <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+92 300 0000000"></div>
+    <div class="fg"><label>Email Address</label><input type="email" placeholder="ahmad@email.com"></div>
+    <div class="fg">
       <label>Service Required</label>
       <select>
         <option value="">Select a service</option>
         <option>Smile Design Consultation</option>
         <option>Dental Implants</option>
-        <option>Orthodontics / Braces</option>
-        <option>Teeth Whitening</option>
+        <option>Orthodontics / Aligners</option>
         <option>Porcelain Veneers</option>
-        <option>Routine Checkup</option>
-        <option>Other</option>
+        <option>Teeth Whitening</option>
+        <option>Root Canal</option>
+        <option>General Checkup</option>
       </select>
     </div>
-    <button class="btn-book">Book My Appointment →</button>
+    <button class="btn-submit" id="bookBtn">
+      Book Appointment
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <div>
-    <div class="footer-logo">Dr.<span>Arham</span></div>
-    <p class="footer-desc">Premium dental care in the heart of Lahore. Transforming smiles with precision, artistry, and compassion since 2012.</p>
+  <div class="footer-top">
+    <div class="ft-brand">
+      <span class="lp">Dr.</span>
+      <span class="lm">Arham<span>.</span></span>
+      <p class="ft-desc">Precision dental care in Lahore. Transforming smiles through science, technology, and clinical excellence since 2012.</p>
+    </div>
+    <div>
+      <div class="ft-col-title">Services</div>
+      <ul class="ft-links">
+        <li><a href="#">Smile Design</a></li>
+        <li><a href="#">Dental Implants</a></li>
+        <li><a href="#">Orthodontics</a></li>
+        <li><a href="#">Veneers</a></li>
+        <li><a href="#">Whitening</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-title">Clinic</div>
+      <ul class="ft-links">
+        <li><a href="#">About the Doctor</a></li>
+        <li><a href="#">Technology</a></li>
+        <li><a href="#">Testimonials</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-title">Contact</div>
+      <ul class="ft-links">
+        <li><a href="#">DHA Phase 5, Lahore</a></li>
+        <li><a href="#">+92 42 3500 0000</a></li>
+        <li><a href="#">info@drarham.pk</a></li>
+        <li><a href="#">WhatsApp Us</a></li>
+      </ul>
+    </div>
   </div>
-  <div>
-    <div class="footer-col-title">Services</div>
-    <ul class="footer-links">
-      <li><a href="#">Smile Design</a></li>
-      <li><a href="#">Dental Implants</a></li>
-      <li><a href="#">Orthodontics</a></li>
-      <li><a href="#">Whitening</a></li>
-      <li><a href="#">Veneers</a></li>
-    </ul>
-  </div>
-  <div>
-    <div class="footer-col-title">Clinic</div>
-    <ul class="footer-links">
-      <li><a href="#">About Dr. Arham</a></li>
-      <li><a href="#">Our Technology</a></li>
-      <li><a href="#">Patient Reviews</a></li>
-      <li><a href="#">Pricing</a></li>
-      <li><a href="#">FAQs</a></li>
-    </ul>
-  </div>
-  <div>
-    <div class="footer-col-title">Contact</div>
-    <ul class="footer-links">
-      <li><a href="#">📍 DHA Phase 5, Lahore</a></li>
-      <li><a href="#">📞 +92 42 0000 0000</a></li>
-      <li><a href="#">✉ hello@drarham.pk</a></li>
-      <li><a href="#">Mon–Sat: 10am – 8pm</a></li>
-    </ul>
+  <div class="footer-bottom">
+    <span class="fc">© 2024 Arham Dental Institute. All rights reserved.</span>
+    <span class="fc">Designed by <span>Muaaz Web Studio</span></span>
   </div>
 </footer>
-<div class="footer-bottom">
-  <div class="footer-copy">© 2024 Dr. Arham Dental Clinic. All rights reserved.</div>
-  <div class="footer-copy">Designed by <span style="color:var(--accent)">Muaaz Web Studio</span></div>
-</div>
 
 <script>
-  // Cursor
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursorRing');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-  function animateCursor() {
-    cursor.style.left = mx - 4 + 'px';
-    cursor.style.top = my - 4 + 'px';
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.left = rx - 16 + 'px';
-    ring.style.top = ry - 16 + 'px';
-    requestAnimationFrame(animateCursor);
-  }
-  animateCursor();
+// Cursor
+const c=document.getElementById('cur'),c2=document.getElementById('cur2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function anim(){c.style.cssText=`left:${mx-3}px;top:${my-3}px;`;rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;c2.style.cssText=`left:${rx-14}px;top:${ry-14}px;`;requestAnimationFrame(anim);})();
 
-  // Nav scroll
-  const nav = document.getElementById('mainNav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 60);
-  });
+// Nav
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
 
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), 100 * (Array.from(reveals).indexOf(e.target) % 4));
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  reveals.forEach(r => observer.observe(r));
+// Reveal
+const els=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});},{threshold:0.08});
+els.forEach(el=>obs.observe(el));
 
-  // Book button
-  document.querySelector('.btn-book').addEventListener('click', () => {
-    alert('Appointment request sent! Dr. Arham\'s team will contact you within 2 hours.');
-  });
+// Book btn
+document.getElementById('bookBtn').addEventListener('click',function(){
+  const orig=this.innerHTML;
+  this.innerHTML='✓ &nbsp;Request Sent';
+  this.style.background='#22D28F';
+  setTimeout(()=>{this.innerHTML=orig;this.style.background='';},3000);
+});
 </script>
 </body>
 </html>
